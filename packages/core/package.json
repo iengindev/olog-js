@@ -48,6 +48,7 @@
   ],
   "scripts": {
     "build": "tsdown",
+    "test": "npm run build && node --test test/*.test.js",
     "typecheck": "tsc --noEmit"
   }
 }
