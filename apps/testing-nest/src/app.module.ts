@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
-import { OlogModule } from '@olog-js/nest'
+import { OlogModule } from '@olog-js/nestjs'
 import { FileTransport } from '@olog-js/transport-file'
 
 import { AppController } from './app.controller'

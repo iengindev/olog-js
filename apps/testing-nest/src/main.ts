@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core'
-import { OlogService } from '@olog-js/nest'
+import { OlogService } from '@olog-js/nestjs'
 
 import { AppModule } from './app.module'
 
