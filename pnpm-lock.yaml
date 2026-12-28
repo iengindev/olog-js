@@ -223,7 +223,7 @@ importers:
       '@olog-js/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@olog-js/nest':
+      '@olog-js/nestjs':
         specifier: workspace:*
         version: link:../../packages/nest
       '@olog-js/transport-file':

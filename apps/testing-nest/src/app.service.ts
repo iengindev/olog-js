@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { OlogLogger, SetRequestMeta } from '@olog-js/nest'
+import { OlogLogger, SetRequestMeta } from '@olog-js/nestjs'
 
 @Injectable()
 export class AppService {
