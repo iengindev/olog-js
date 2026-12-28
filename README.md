@@ -30,12 +30,11 @@ Node.js · Bun · Deno · Browser · Electron
 | Package | Description | Status |
 |---|---|---|
 | [`@olog-js/core`](./packages/core) | Logger, pipeline, formatters, console transport, banner | ✅ |
-| [`@olog-js/nestjs`](./packages/nest) | NestJS integration for olog-js: module, LoggerService, request context and HTTP logging | ✅ |
-| [`@olog-js/transport-file`](./packages/transports/transport-file) | File transport with size and time rotation | ✅ |
+| [`@olog-js/nest`](./packages/nest) | NestJS module, LoggerService, per-class loggers, request context and HTTP logging | ✅ |
+| [`@olog-js/transport-file`](./packages/transports/transport-file) | File transport with batching, size and time rotation | ✅ |
 | `@olog-js/transport-*` | stream, HTTP transports, more | 🚧 planned |
 
-[![npm](https://img.shields.io/npm/v/@olog-js/core?color=00afff&label=%40olog-js%2Fcore)](https://www.npmjs.com/package/@olog-js/core)
-[![npm](https://img.shields.io/npm/v/@olog-js/nestjs?color=00afff&label=%40olog-js%2Fnestjs)](https://www.npmjs.com/package/@olog-js/nestjs)
+[![npm](https://img.shields.io/npm/v/@olog-js/nest?color=00afff&label=%40olog-js%2Fnest)](https://www.npmjs.com/package/@olog-js/nest)
 [![npm](https://img.shields.io/npm/v/@olog-js/transport-file?color=00afff&label=%40olog-js%2Ftransport-file)](https://www.npmjs.com/package/@olog-js/transport-file)
 
 ## Quick start
@@ -55,26 +54,33 @@ logger.child({ context: 'db' }).info('Connected', { password: 'hunter2' }) // �
 await logger.close()
 ```
 
-Full documentation: **[packages/core](./packages/core#readme)**
+Package documentation:
+
+- [Core logger](./packages/core/README.md)
+- [NestJS integration](./packages/nest/README.md)
+- [File transport](./packages/transports/transport-file/README.md)
 
 ## Development
 
 ```bash
 pnpm install
-pnpm build      # build every package
+pnpm build      # build every workspace package and app
 pnpm lint       # eslint across the workspace
 
-pnpm --filter @olog-js/testing start   # run the playground app
+pnpm --filter @olog-js/testing start       # core and file transport playground
+pnpm --filter @olog-js/testing-nest start  # NestJS playground
 ```
 
 ```
 apps/
-  testing/        playground app
+  testing/        core and file transport playground
+  testing-nest/   NestJS integration playground
 packages/
   core/           @olog-js/core
   nest/           @olog-js/nest
-  transports/     @olog-js/transports/transport-file
-                  @olog-js/transports/* (planned)
+  transports/
+    transport-file/  @olog-js/transport-file
+    *                future transports
 ```
 
 ## Roadmap
