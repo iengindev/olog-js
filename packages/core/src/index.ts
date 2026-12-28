@@ -147,8 +147,8 @@ export class Logger {
     return Rec
   }
 
-  $track(promise: Promise<void>, source: string, record: LogRecord): void {
-    const Tracked: Promise<void> = promise.catch((err: unknown) => {
+  $track(promise: PromiseLike<void>, source: string, record: LogRecord): void {
+    const Tracked: Promise<void> = Promise.resolve(promise).catch((err: unknown) => {
       this.$fail(err, source, record)
     }).finally(() => {
       this.$shared.pending.delete(Tracked)
@@ -176,7 +176,7 @@ export class Logger {
       try {
         const Result = Target.log(record)
 
-        if (Result instanceof Promise) {
+        if (Result !== undefined && typeof (Result as PromiseLike<void>).then === 'function') {
           this.$track(Result, `transport:${Target.name}`, record)
         }
       } catch (err) {
