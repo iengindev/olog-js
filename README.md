@@ -34,7 +34,7 @@ Node.js · Bun · Deno · Browser · Electron
 | [`@olog-js/transport-file`](./packages/transports/transport-file) | File transport with batching, size and time rotation | ✅ |
 | `@olog-js/transport-*` | stream, HTTP transports, more | 🚧 planned |
 
-[![npm](https://img.shields.io/npm/v/@olog-js/nest?color=00afff&label=%40olog-js%2Fnest)](https://www.npmjs.com/package/@olog-js/nest)
+[![npm](https://img.shields.io/npm/v/@olog-js/nest?color=00afff&label=%40olog-js%2Fnest)](https://www.npmjs.com/package/@olog-js/nestjs)
 [![npm](https://img.shields.io/npm/v/@olog-js/transport-file?color=00afff&label=%40olog-js%2Ftransport-file)](https://www.npmjs.com/package/@olog-js/transport-file)
 
 ## Quick start
